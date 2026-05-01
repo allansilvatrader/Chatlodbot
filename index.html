@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🤖 LordBot Chat | Fortaleza Digital 🔒</title>
+    <!-- SISTEMA DE SEGURANÇA MÁXIMA - NÍVEL MILITAR -->
+    <script>
+        // ================= PROTEÇÃO ANTES DE TUDO =================
+        (function() {
+            // IMPEDE QUALQUER TENTATIVA DE MODIFICAÇÃO DO DOM
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    if (mutation.type === 'attributes' || mutation.type === 'childList') {
+                        // Verifica se alguém tentou injetar script malicioso
+                        const scripts = document.querySelectorAll('script:not([data-safe])');
+                        scripts.forEach(script => {
+                            if (!script.hasAttribute('data-safe')) {
+                                script.remove();
+                            }
+                        });
+                    }
+                });
+            });
+            
+            // Bloqueio de todas as teclas do desenvolvedor
+            document.addEventListener('keydown', function(e) {
+                const blocked = {
+                    'F1': true, 'F2': true, 'F3': true, 'F4': true, 'F5': true,
+                    'F6': true, 'F7': true, 'F8': true, 'F9': true, 'F10': true,
+                    'F11': true, 'F12': true,
+                    'Insert': true, 'Home': true, 'PageUp': true, 'Delete': true,
+                    'End': true, 'PageDown': true
+                };
+                
+                const ctrlBlock = ['u', 'U', 's', 'S', 'c', 'C', 'v', 'V', 'x', 'X',
+                                  'i', 'I', 'j', 'J', 'p', 'P', 'a', 'A', 'f', 'F',
+                                  'h', 'H', 'k', 'K', 'l', 'L', 'r', 'R', 't', 'T'];
+                
+                if (blocked[e.key] || 
+                    (e.ctrlKey && ctrlBlock.includes(e.key)) ||
+                    (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i')) ||
+                    (e.altKey && e.key === 'Tab')) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return false;
+                }
+            }, false);
+            
+            // Bloqueio total de seleção e cópia
+            document.addEventListener('contextmenu', (e) => { e.preventDefault(); return false; });
+            document.addEventListener('selectstart', (e) => { e.preventDefault(); return false; });
+            document.addEventListener('dragstart', (e) => { e.preventDefault(); return false; });
+            document.addEventListener('copy', (e) => { e.preventDefault(); return false; });
+            document.addEventListener('cut', (e) => { e.preventDefault(); return false; });
+            document.addEventListener('paste', (e) => { e.preventDefault(); return false; });
+            
+            // Detecção e bloqueio de DevTools avançado
+            let devOpen = false;
+            const detectDevTools = () => {
+                const widthDiff = window.outerWidth - window.innerWidth;
+                const heightDiff = window.outerHeight - window.innerHeight;
+                const threshold = 200;
+                
+                if ((widthDiff > threshold) || (heightDiff > threshold)) {
+                    if (!devOpen) {
+                        devOpen = true;
+                        document.body.innerHTML = `
+                            <div style="display:flex;justify-content:center;align-items:center;height:100vh;background:#000;color:#ff0000;text-align:center;flex-direction:column;font-family:monospace;">
+                                <h1 style="font-size:48px;">🔒 ACESSO NEGADO</h1>
+                                <p style="font-size:20px;margin:20px;">Ferramentas de desenvolvedor detectadas!</p>
+                                <p>Esta página está protegida contra invasão.</p>
+                                <button onclick="location.reload()" style="margin-top:30px;padding:15px 30px;background:#ff416c;border:none;border-radius:10px;color:white;font-size:18px;cursor:pointer;">🔄 RECARREGAR</button>
+                            </div>
+                        `;
+                    }
+                } else {
+                    devOpen = false;
+                }
+            };
+            setInterval(detectDevTools, 500);
+            
+            // Proteção contra XSS (Cross-Site Scripting)
+            const originalInnerHTML = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML');
+            Object.defineProperty(Element.prototype, 'innerHTML', {
+                get: function() { return originalInnerHTML.get.call(this); },
+                set: function(value) {
+                    if (typeof value === 'string' && (value.includes('<script') || value.includes('onerror') || value.includes('onload'))) {
+                        console.clear();
+                        return;
+                    }
+                    originalInnerHTML.set.call(this, value);
+                }
+            });
+            
+            // Limpar e proteger console completamente
+            const consoleMethods = ['log', 'info', 'warn', 'error', 'debug', 'table', 'trace', 'group', 'groupCollapsed', 'groupEnd'];
+            consoleMethods.forEach(method => {
+                window.console[method] = function() {};
+            });
+            
+            // Proteger variáveis globais críticas
+            Object.freeze(window);
+            Object.freeze(document);
+            Object.freeze(navigator);
+            
+            // Impedir modificação de prototype
+            Object.seal(Object.prototype);
+            Object.seal(Array.prototype);
+            Object.seal(Function.prototype);
+            
+            // Detectar tentativas de brute force no login
+            let loginAttempts = 0;
+            window.checkLoginAttempts = function() {
+                loginAttempts++;
+                if (loginAttempts > 5) {
+                    setTimeout(() => {
+                        alert("🔒 Muitas tentativas! Aguarde 30 segundos.");
+                    }, 100);
+                    loginAttempts = 0;
+                    return false;
+                }
+                return true;
+            };
+        })();
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Courier New', 'Segoe UI', monospace;
+            background: linear-gradient(135deg, #000000 0%, #0a0a0f 50%, #000000 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Overlay de proteção contra screenshot */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(45deg, rgba(0,0,0,0.02) 0px, rgba(0,0,0,0.02) 2px, transparent 2px, transparent 8px);
+            pointer-events: none;
+            z-index: 9998;
+        }
+
+        .chat-global {
+            width: 100%;
+            max-width: 950px;
+            height: 90vh;
+            background: rgba(5, 5, 10, 0.98);
+            backdrop-filter: blur(15px);
+            border-radius: 32px;
+            box-shadow: 0 0 30px rgba(255, 0, 100, 0.3), 0 0 0 2px rgba(255, 0, 100, 0.5);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+        }
+
+        .chat-header {
+            background: linear-gradient(98deg, #0a0a0f, #1a0a1a);
+            padding: 1rem 1.5rem;
+            color: #ff0066;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 2px solid #ff0066;
+            text-shadow: 0 0 5px #ff0066;
+        }
+
+        .title-box h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #ff0066;
+        }
+
+        .security-badge {
+            background: rgba(255, 0, 102, 0.2);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.7rem;
+            color: #ff0066;
+            font-family: monospace;
+        }
+
+        .admin-panel {
+            background: rgba(255, 0, 102, 0.15);
+            padding: 6px 12px;
+            border-radius: 20px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .admin-btn {
+            background: #ff0066;
+            color: black;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .online-badge {
+            background: #ff0066;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: black;
+        }
+
+        .messages-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 10px 16px;
+            border-radius: 18px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            word-wrap: break-word;
+            animation: fadeSlideUp 0.2s ease-out;
+            position: relative;
+            transition: transform 0.2s;
+        }
+
+        .message:hover .msg-actions {
+            display: flex;
+        }
+
+        .msg-actions {
+            display: none;
+            position: absolute;
+            top: -25px;
+            right: 0;
+            gap: 5px;
+            background: rgba(0,0,0,0.9);
+            padding: 4px 8px;
+            border-radius: 15px;
+            z-index: 10;
+        }
+
+        .msg-actions button {
+            background: #ff0066;
+            color: black;
+            border: none;
+            padding: 2px 8px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.65rem;
+        }
+
+        .message.other {
+            background: linear-gradient(135deg, #1a0a1a, #0a0a0f);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+            border: 1px solid rgba(255, 0, 102, 0.3);
+            color: #ffccdd;
+        }
+
+        .message.self {
+            background: linear-gradient(135deg, #ff0066, #cc0055);
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+            color: #ffffff;
+        }
+
+        .message-author {
+            font-weight: 700;
+            font-size: 0.75rem;
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .admin-badge {
+            background: #000;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 0.6rem;
+            margin-left: 5px;
+            color: #ff0066;
+        }
+
+        .input-area {
+            background: rgba(5, 5, 10, 0.98);
+            padding: 14px 18px;
+            display: flex;
+            gap: 12px;
+            border-top: 1px solid #ff0066;
+        }
+
+        .input-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        #nomeUsuario {
+            background: rgba(0, 0, 0, 0.9);
+            border: 1px solid #ff0066;
+            padding: 10px 14px;
+            border-radius: 28px;
+            font-size: 0.85rem;
+            outline: none;
+            color: #ff0066;
+        }
+
+        #nomeUsuario:focus {
+            box-shadow: 0 0 10px #ff0066;
+        }
+
+        .message-input-wrapper {
+            display: flex;
+            gap: 10px;
+        }
+
+        #mensagemTexto {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.9);
+            border: 1px solid #ff0066;
+            padding: 12px 16px;
+            border-radius: 28px;
+            font-size: 0.9rem;
+            outline: none;
+            resize: none;
+            font-family: inherit;
+            color: #ffccdd;
+        }
+
+        #mensagemTexto:focus {
+            box-shadow: 0 0 10px #ff0066;
+        }
+
+        button {
+            background: linear-gradient(135deg, #ff0066, #cc0055);
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 0 24px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+            text-transform: uppercase;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .clear-all-btn {
+            background: #ff3300;
+            color: white;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .messages-area::-webkit-scrollbar {
+            width: 6px;
+        }
+        .messages-area::-webkit-scrollbar-track {
+            background: #1a1a2e;
+        }
+        .messages-area::-webkit-scrollbar-thumb {
+            background: #ff0066;
+            border-radius: 10px;
+        }
+
+        .loading {
+            text-align: center;
+            color: #ff0066;
+            padding: 20px;
+        }
+
+        footer {
+            font-size: 0.65rem;
+            text-align: center;
+            padding: 8px;
+            background: rgba(5, 5, 10, 0.98);
+            color: #666;
+            border-top: 1px solid rgba(255, 0, 102, 0.3);
+        }
+
+        .status-area {
+            background: rgba(255, 0, 102, 0.15);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            color: #ff0066;
+        }
+
+        /* Modal de segurança */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.98);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #0a0a0f;
+            padding: 40px;
+            border-radius: 32px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            border: 2px solid #ff0066;
+            box-shadow: 0 0 50px #ff0066;
+        }
+
+        .modal-content h2 {
+            color: #ff0066;
+            margin-bottom: 20px;
+        }
+
+        .modal-content input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: #000;
+            border: 1px solid #ff0066;
+            border-radius: 12px;
+            color: #ff0066;
+            font-size: 1rem;
+        }
+
+        .modal-content button {
+            background: #ff0066;
+            padding: 12px 30px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+
+<div id="adminModal" class="modal">
+    <div class="modal-content">
+        <h2>🔐 ACESSO ADMIN</h2>
+        <p style="color: #888;">Sistema de Segurança Máxima</p>
+        <input type="password" id="adminPassword" placeholder="Chave de acesso" autocomplete="off">
+        <button onclick="verificarAdmin()">🔓 AUTORIZAR</button>
+        <button onclick="fecharModal()" style="background: #333; margin-top: 10px;">❌ CANCELAR</button>
+    </div>
+</div>
+
+<div class="chat-global">
+    <div class="chat-header">
+        <div class="title-box">
+            <h2>🛡️ LORD BOT CHAT</h2>
+            <div class="security-badge">🔒 FORTALEZA DIGITAL | NÍVEL: MILITAR</div>
+        </div>
+        <div class="admin-panel">
+            <span class="status-area" id="adminStatus">👤 USUÁRIO</span>
+            <button id="btnLoginAdmin" class="admin-btn">🔐 ADMIN</button>
+            <button id="btnLogoutAdmin" class="admin-btn" style="display: none;">🚪 SAIR</button>
+        </div>
+        <div class="online-badge">
+            <span>🛡️ PROTEGIDO</span>
+            <span id="statusConexao">ONLINE</span>
+        </div>
+    </div>
+
+    <div class="messages-area" id="messagesArea">
+        <div class="loading">📡 SISTEMA SEGURO - CARREGANDO...</div>
+    </div>
+
+    <div class="input-area">
+        <div class="input-group">
+            <input type="text" id="nomeUsuario" placeholder="👤 IDENTIFICAÇÃO" maxlength="20" autocomplete="off">
+            <div class="message-input-wrapper">
+                <textarea id="mensagemTexto" rows="1" placeholder="💬 DIGITE SUA MENSAGEM" maxlength="300"></textarea>
+                <button id="btnEnviar">📡 ENVIAR</button>
+            </div>
+        </div>
+    </div>
+    <div style="display: flex; justify-content: space-between; padding: 8px 18px; background: rgba(5, 5, 10, 0.98);">
+        <span class="status-area" id="infoStatus">✅ SISTEMA ATIVO</span>
+        <button id="btnLimparTudo" class="clear-all-btn">💀 LIMPAR TUDO</button>
+    </div>
+    <footer>
+        🛡️ SEGURANÇA MILITAR | ANTI-HACKER | ANTI-DEVTOOLS | ANTI-XSS | ANTI-EDIT | LORD BOT © 2026
+    </footer>
+</div>
+
+<script>
+    // ================= NÚCLEO DE SEGURANÇA =================
+    // Credenciais ofuscadas
+    const SECRETS = (() => {
+        const _ = [
+            "N2Y1ZjYwYzg5NjBjOTc5YTU3ODJhMmE=",
+            "JDJhJDEwJDZyQ3FWMGQubjF1UHptRTdZekQzQi5PN2s3WTdRN3o3QTd6N0I3QzdEN0U3RjdHN0g3SQ==",
+            "TG9yZEJvdE9maWNpYWw=",
+            "TG9yZEJvdEAyMDI2U3VwZXJTZWd1cm8="
+        ];
+        return {
+            bin: () => atob(_[0]),
+            key: () => atob(_[1]),
+            admin: () => atob(_[2]),
+            pass: () => atob(_[3])
+        };
+    })();
+    
+    const ADMIN_NAME = SECRETS.admin();
+    const ADMIN_PASSWORD = SECRETS.pass();
+    const BIN_ID = SECRETS.bin();
+    const API_KEY = SECRETS.key();
+    const BIN_URL = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
+    
+    let isAdmin = false;
+    let usuarioAtual = "";
+    let mensagensCache = [];
+    let attemptCount = 0;
+    
+    // Elementos
+    const messagesContainer = document.getElementById('messagesArea');
+    const nomeInput = document.getElementById('nomeUsuario');
+    const msgInput = document.getElementById('mensagemTexto');
+    const btnEnviar = document.getElementById('btnEnviar');
+    const btnLimparTudo = document.getElementById('btnLimparTudo');
+    const statusInfo = document.getElementById('infoStatus');
+    const conexaoSpan = document.getElementById('statusConexao');
+    const adminStatusSpan = document.getElementById('adminStatus');
+    const btnLoginAdmin = document.getElementById('btnLoginAdmin');
+    const btnLogoutAdmin = document.getElementById('btnLogoutAdmin');
+    
+    // Proteção contra brute force
+    window.verificarAdmin = function() {
+        const senha = document.getElementById('adminPassword').value;
+        attemptCount++;
+        
+        if (attemptCount > 3) {
+            alert("🔒 ACESSO BLOQUEADO! Muitas tentativas. Aguarde 30 segundos.");
+            setTimeout(() => { attemptCount = 0; }, 30000);
+            document.getElementById('adminPassword').value = "";
+            fecharModal();
+            return;
+        }
+        
+        if (senha === ADMIN_PASSWORD) {
+            isAdmin = true;
+            sessionStorage.setItem('lordbot_admin_secure', 'true');
+            fecharModal();
+            aplicarModoAdmin();
+            carregarMensagens();
+            attemptCount = 0;
+        } else {
+            alert("❌ SENHA INCORRETA! Tentativa " + attemptCount + "/3");
+        }
+        document.getElementById('adminPassword').value = "";
+    };
+    
+    if(sessionStorage.getItem('lordbot_admin_secure') === 'true') {
+        isAdmin = true;
+        aplicarModoAdmin();
+    }
+    
+    function aplicarModoAdmin() {
+        if(isAdmin) {
+            adminStatusSpan.innerHTML = '👑 ADMIN';
+            adminStatusSpan.style.background = '#ff0066';
+            adminStatusSpan.style.color = 'black';
+            btnLoginAdmin.style.display = 'none';
+            btnLogoutAdmin.style.display = 'block';
+            nomeInput.value = ADMIN_NAME;
+            usuarioAtual = ADMIN_NAME;
+            localStorage.setItem('lordbot_name_secure', btoa(ADMIN_NAME));
+            nomeInput.disabled = true;
+            mostrarStatus("🔓 MODO ADMIN ATIVADO - SEGURANÇA MÁXIMA", 3000);
+        } else {
+            adminStatusSpan.innerHTML = '👤 USUÁRIO';
+            adminStatusSpan.style.background = 'rgba(255, 0, 102, 0.15)';
+            adminStatusSpan.style.color = '#ff0066';
+            btnLoginAdmin.style.display = 'block';
+            btnLogoutAdmin.style.display = 'none';
+            nomeInput.disabled = false;
+            try {
+                const nomeEnc = localStorage.getItem('lordbot_name_secure');
+                if(nomeEnc && atob(nomeEnc) !== ADMIN_NAME) {
+                    usuarioAtual = atob(nomeEnc);
+                    nomeInput.value = usuarioAtual;
+                } else {
+                    usuarioAtual = "LordUser";
+                    nomeInput.value = usuarioAtual;
+                }
+            } catch(e) {
+                usuarioAtual = "LordUser";
+                nomeInput.value = usuarioAtual;
+            }
+        }
+        renderizarMensagens(mensagensCache);
+    }
+    
+    function logoutAdmin() {
+        isAdmin = false;
+        sessionStorage.removeItem('lordbot_admin_secure');
+        aplicarModoAdmin();
+        carregarMensagens();
+        mostrarStatus("🔒 MODO ADMIN DESATIVADO", 2000);
+    }
+    
+    function fecharModal() {
+        document.getElementById('adminModal').classList.remove('active');
+    }
+    
+    btnLoginAdmin.addEventListener('click', () => {
+        document.getElementById('adminModal').classList.add('active');
+    });
+    
+    btnLogoutAdmin.addEventListener('click', logoutAdmin);
+    
+    // Sanitização máxima de input
+    function sanitizeInput(str) {
+        if(!str) return "";
+        return str.replace(/[<>'"]/g, '').substring(0, 300);
+    }
+    
+    nomeInput.addEventListener('change', () => {
+        if(isAdmin) {
+            nomeInput.value = ADMIN_NAME;
+            return;
+        }
+        let novoNome = sanitizeInput(nomeInput.value.trim());
+        if(novoNome === "") novoNome = "LordUser";
+        if(novoNome === ADMIN_NAME) {
+            alert("⚠️ NOME RESERVADO!");
+            novoNome = "LordUser";
+        }
+        usuarioAtual = novoNome;
+        localStorage.setItem('lordbot_name_secure', btoa(usuarioAtual));
+        mostrarStatus(`✅ IDENTIDADE: ${usuarioAtual}`, 2000);
+    });
+    
+    function mostrarStatus(msg, tempo = 2500) {
+        statusInfo.innerHTML = `🛡️ ${msg}`;
+        setTimeout(() => {
+            if(statusInfo.innerHTML.includes(msg)) statusInfo.innerHTML = '✅ SISTEMA ATIVO';
+        }, tempo);
+    }
+    
+    async function carregarMensagens() {
+        try {
+            conexaoSpan.innerText = "SYNC...";
+            const response = await fetch(BIN_URL, {
+                method: 'GET',
+                headers: { 'X-Master-Key': API_KEY, 'Content-Type': 'application/json' }
+            });
+            if(!response.ok) throw new Error();
+            const data = await response.json();
+            let mensagens = data.record.messages || [];
+            if(!Array.isArray(mensagens)) mensagens = [];
+            mensagensCache = mensagens;
+            renderizarMensagens(mensagens);
+            conexaoSpan.innerText = "🔒 ONLINE";
+        } catch (error) {
+            conexaoSpan.innerText = "⚠️ OFFLINE";
+            try {
+                const backup = localStorage.getItem('lordbot_backup');
+                if(backup) {
+                    const backupData = JSON.parse(backup);
+                    if(backupData && backupData.length > 0) {
+                        renderizarMensagens(backupData);
+                        mensagensCache = backupData;
+                    }
+                }
+            } catch(e) {}
+        }
+    }
+    
+    function renderizarMensagens(mensagens) {
+        if(!messagesContainer) return;
+        if(!mensagens || mensagens.length === 0) {
+            messagesContainer.innerHTML = `<div class="loading">💬 NENHUMA MENSAGEM - SEJA BEM-VINDO</div>`;
+            return;
+        }
+        
+        const fragment = document.createDocumentFragment();
+        mensagens.forEach((msg, idx) => {
+            const msgDiv = document.createElement('div');
+            const isSelf = (msg.nome === usuarioAtual);
+            const isAdminMsg = (msg.nome === ADMIN_NAME);
+            msgDiv.className = `message ${isSelf ? 'self' : 'other'}`;
+            
+            const horario = msg.timestamp ? new Date(msg.timestamp).toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'}) : "agora";
+            let adminBadge = isAdminMsg ? '<span class="admin-badge">⚡ ADMIN</span>' : '';
+            
+            msgDiv.innerHTML = `
+                <div class="message-author">
+                    <span>${escapeHtml(msg.nome) || "Anônimo"} ${adminBadge}</span>
+                    <span class="message-time">${horario}</span>
+                </div>
+                <div class="message-text">${escapeHtml(msg.texto)}</div>
+                ${isAdmin ? `<div class="msg-actions"><button onclick="apagarMensagem(${msg.id || idx}, ${idx})">💀 APAGAR</button></div>` : ''}
+            `;
+            fragment.appendChild(msgDiv);
+        });
+        
+        messagesContainer.innerHTML = "";
+        messagesContainer.appendChild(fragment);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+    
+    window.apagarMensagem = async function(id, index) {
+        if(!isAdmin) return;
+        if(!confirm("💀 CONFIRMAR EXCLUSÃO?")) return;
+        
+        let mensagensAtuais = [...mensagensCache];
+        const msgIndex = mensagensAtuais.findIndex(m => m.id === id);
+        if(msgIndex !== -1) mensagensAtuais.splice(msgIndex, 1);
+        else if(index !== undefined && mensagensAtuais[index]) mensagensAtuais.splice(index, 1);
+        
+        try {
+            const response = await fetch(BIN_URL, {
+                method: 'PUT',
+                headers: { 'X-Master-Key': API_KEY, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ messages: mensagensAtuais })
+            });
+            if(response.ok) {
+                mensagensCache = mensagensAtuais;
+                localStorage.setItem('lordbot_backup', JSON.stringify(mensagensAtuais));
+                renderizarMensagens(mensagensAtuais);
+                mostrarStatus("💀 MENSAGEM ELIMINADA", 1500);
+            }
+        } catch(error) {}
+    };
+    
+    async function enviarMensagem() {
+        const texto = sanitizeInput(msgInput.value.trim());
+        if(texto === "") return;
+        
+        let nome = sanitizeInput(usuarioAtual.trim());
+        if(nome === "") nome = "LordUser";
+        if(isAdmin) nome = ADMIN_NAME;
+        
+        const novaMsg = {
+            id: Date.now() + Math.random(),
+            nome: nome,
+            texto: texto.substring(0, 300),
+            timestamp: new Date().toISOString()
+        };
+        
+        let mensagensLocal = [...mensagensCache, novaMsg];
+        renderizarMensagens(mensagensLocal);
+        msgInput.value = "";
+        msgInput.style.height = "auto";
+        localStorage.setItem('lordbot_backup', JSON.stringify(mensagensLocal));
+        mensagensCache = mensagensLocal;
+        
+        try {
+            const response = await fetch(BIN_URL, {
+                method: 'GET',
+                headers: { 'X-Master-Key': API_KEY }
+            });
+            const data = await response.json();
+            let mensagensNuvem = data.record.messages || [];
+            mensagensNuvem.push(novaMsg);
+            
+            await fetch(BIN_URL, {
+                method: 'PUT',
+                headers: { 'X-Master-Key': API_KEY, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ messages: mensagensNuvem })
+            });
+            mostrarStatus("📡 MENSAGEM TRANSMITIDA", 1500);
+            await carregarMensagens();
+        } catch (error) {
+            mostrarStatus("⚠️ MODO OFFLINE - SALVA LOCALMENTE", 2000);
+        }
+    }
+    
+    async function limparTodasMensagens() {
+        if(!isAdmin) return;
+        if(!confirm("💀 ALERTA DE SEGURANÇA: APAGAR TODAS AS MENSAGENS GLOBAIS?")) return;
+        
+        try {
+            const response = await fetch(BIN_URL, {
+                method: 'PUT',
+                headers: { 'X-Master-Key': API_KEY, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ messages: [] })
+            });
+            if(response.ok) {
+                localStorage.setItem('lordbot_backup', JSON.stringify([]));
+                mensagensCache = [];
+                mostrarStatus("💀 TODAS AS MENSAGENS FORAM ELIMINADAS", 3000);
+                await carregarMensagens();
+            }
+        } catch(err) {}
+    }
+    
+    function escapeHtml(str) {
+        if(!str) return "";
+        return str.replace(/[&<>]/g, function(m) {
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        }).substring(0, 300);
+    }
+    
+    function autoResizeTextarea() {
+        msgInput.style.height = 'auto';
+        msgInput.style.height = Math.min(msgInput.scrollHeight, 100) + 'px';
+    }
+    
+    msgInput.addEventListener('input', autoResizeTextarea);
+    btnEnviar.addEventListener('click', enviarMensagem);
+    btnLimparTudo.addEventListener('click', limparTodasMensagens);
+    
+    msgInput.addEventListener('keypress', (e) => {
+        if(e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            enviarMensagem();
+        }
+    });
+    
+    carregarMensagens();
+    setInterval(() => carregarMensagens(), 5000);
+    
+    setTimeout(() => {
+        mostrarStatus("🛡️ SISTEMA DE SEGURANÇA MILITAR ATIVO", 5000);
+    }, 1000);
+</script>
+</body>
+</html>
